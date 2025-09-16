@@ -16,8 +16,44 @@ class _GameBoardState extends State<GameBoard> {
   final _bloc = GameBoardBloc();
 
   @override
+  void initState() {
+    _bloc.completeWordStream.listen((event) async {
+      print("COMPLETE WORD: $event");
+      print("EXPECTED: ${_bloc.puzzle.words}");
+      if (event.length == _bloc.puzzle.words.length) {
+        showWinMessage();
+      }
+    });
+    super.initState();
+  }
+
+  void showWinMessage() async {
+    await Future.delayed(const Duration(milliseconds: 100));
+    if (mounted) {
+      showDialog(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: const Text('Congratulations!'),
+          content: const Text('You have won the game!'),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('Play again'),
+            ),
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('OK'),
+            ),
+          ],
+        ),
+      );
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     PuzzleModel puzzle = _bloc.puzzle;
+
     return Scaffold(
       appBar: AppBar(title: const Text('Spelix')),
       body: Center(

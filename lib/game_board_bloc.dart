@@ -15,9 +15,13 @@ class GameBoardBloc {
   final BehaviorSubject<List<List<int>>> _gameData = BehaviorSubject.seeded([]);
   BehaviorSubject<List<List<int>>> get gameData => _gameData;
 
+  final completeWord = BehaviorSubject<List<String>>.seeded([]);
+  BehaviorSubject<List<String>> get completeWordStream => completeWord;
+
   void checkWordMatch(String word) {
     print("CHECKING WORD: $word");
     if (puzzle.words.contains(word)) {
+      completeWord.add([...completeWord.value, word]);
       putCharacters(word);
     }
   }
