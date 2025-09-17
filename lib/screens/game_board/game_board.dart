@@ -1,9 +1,8 @@
 import 'dart:math';
-
 import 'package:flutter/material.dart';
-import 'package:spellix/game_board_bloc.dart';
-import 'package:spellix/puzzle_model.dart';
-import 'package:spellix/solution_pad.dart';
+import 'package:spellix/screens/game_board/bloc/game_board_bloc.dart';
+import 'package:spellix/screens/game_board/model/puzzle_model.dart';
+import 'package:spellix/utils/utils_screens.dart';
 
 class GameBoard extends StatefulWidget {
   const GameBoard({super.key});
@@ -61,7 +60,7 @@ class _GameBoardState extends State<GameBoard> {
             icon: const Icon(Icons.share),
             onPressed: () => Navigator.push(
               context,
-              MaterialPageRoute(builder: (context) => WordPuzzleScreen()),
+              MaterialPageRoute(builder: (context) => WordLayout()),
             ),
           ),
         ],
@@ -83,12 +82,15 @@ class _GameBoardState extends State<GameBoard> {
                   children: List.generate(
                     puzzle.solution[i].length,
                     (j) => puzzle.solution[i][j].isEmpty
-                        ? SizedBox(height: 60, width: 60)
+                        ? SizedBox(
+                            height: 50 - puzzle.words.length.toDouble(),
+                            width: 50 - puzzle.words.length.toDouble(),
+                          )
                         : Container(
-                            height: 60,
-                            width: 60,
+                            height: 50 - puzzle.words.length.toDouble(),
+                            width: 50 - puzzle.words.length.toDouble(),
                             decoration: BoxDecoration(
-                              color: Colors.white,
+                              color: Colors.transparent,
                               border: Border.all(color: Colors.black),
                             ),
                             child: Center(

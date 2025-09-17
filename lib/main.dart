@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:spellix/game_board.dart';
+import 'package:spellix/screens/game_board/game_board.dart';
 
 void main() {
   runApp(const MyApp());
