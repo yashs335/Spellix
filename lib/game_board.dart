@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:spellix/game_board_bloc.dart';
 import 'package:spellix/puzzle_model.dart';
+import 'package:spellix/solution_pad.dart';
 
 class GameBoard extends StatefulWidget {
   const GameBoard({super.key});
@@ -17,9 +18,7 @@ class _GameBoardState extends State<GameBoard> {
 
   @override
   void initState() {
-    _bloc.completeWordStream.listen((event) async {
-      print("COMPLETE WORD: $event");
-      print("EXPECTED: ${_bloc.puzzle.words}");
+    _bloc.completeWordStream.listen((event) {
       if (event.length == _bloc.puzzle.words.length) {
         showWinMessage();
       }
@@ -55,7 +54,18 @@ class _GameBoardState extends State<GameBoard> {
     PuzzleModel puzzle = _bloc.puzzle;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Spelix')),
+      appBar: AppBar(
+        title: const Text('Spelix'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.share),
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => WordPuzzleScreen()),
+            ),
+          ),
+        ],
+      ),
       body: Center(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
