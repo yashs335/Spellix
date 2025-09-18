@@ -13,7 +13,7 @@ class LinePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = Colors.orange
+      ..color = Colors.white54
       ..strokeWidth = 5
       ..strokeCap = StrokeCap.round;
 

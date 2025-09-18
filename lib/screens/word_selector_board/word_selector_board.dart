@@ -116,12 +116,14 @@ class _WordSelectorBoardState extends State<WordSelectorBoard> {
                           return CircleAvatar(
                             radius: 30,
                             backgroundColor: selected
-                                ? Colors.orange
-                                : const Color(0xff0F1A29).withAlpha(180),
+                                ? Colors.white54
+                                : const Color(0xff0F1A29),
                             child: Text(
                               chars[i],
-                              style: const TextStyle(
-                                color: Colors.white,
+                              style: TextStyle(
+                                color: selected
+                                    ? const Color(0xff0F1A29)
+                                    : Colors.white,
                                 fontSize: 26,
                                 fontWeight: FontWeight.bold,
                               ),

@@ -3,8 +3,11 @@ import 'package:spellix/screens/game_board/model/puzzle_model.dart';
 import 'package:spellix/utils/puzzle.dart';
 
 class GameBoardBloc {
-  final Puzzle _puzzle = Puzzle();
-  PuzzleModel get puzzle => _puzzle.puzzle;
+  late PuzzleModel puzzle;
+
+  GameBoardBloc(int level) {
+    puzzle = Puzzle(level).puzzle;
+  }
 
   final BehaviorSubject<List<List<int>>> _gameData = BehaviorSubject.seeded([]);
   BehaviorSubject<List<List<int>>> get gameData => _gameData;

@@ -1,21 +1,23 @@
 import 'package:flutter/material.dart';
+import 'package:spellix/screens/splash_screen.dart';
 import 'package:spellix/screens/word_selector_board/word_selector_board.dart';
 import 'package:spellix/screens/game_board/bloc/game_board_bloc.dart';
 import 'package:spellix/screens/game_board/model/puzzle_model.dart';
 
 class GameBoard extends StatefulWidget {
-  const GameBoard({super.key});
+  final int level;
+  const GameBoard({super.key, required this.level});
 
   @override
   State<GameBoard> createState() => _GameBoardState();
 }
 
 class _GameBoardState extends State<GameBoard> {
-  final TextEditingController controller = TextEditingController(text: "yash");
-  final _bloc = GameBoardBloc();
+  late GameBoardBloc _bloc;
 
   @override
   void initState() {
+    _bloc = GameBoardBloc(widget.level);
     _bloc.completeWordStream.listen((event) {
       if (event.length == _bloc.puzzle.words.length) {
         showWinMessage();
@@ -34,11 +36,21 @@ class _GameBoardState extends State<GameBoard> {
           content: const Text('You have won the game!'),
           actions: [
             TextButton(
-              onPressed: () => Navigator.pop(context),
+              onPressed: () => Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => SplashScreen(level: widget.level - 1),
+                ),
+              ),
               child: const Text('Play again'),
             ),
             TextButton(
-              onPressed: () => Navigator.pop(context),
+              onPressed: () => Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => SplashScreen(level: widget.level),
+                ),
+              ),
               child: const Text('OK'),
             ),
           ],

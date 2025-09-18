@@ -3,15 +3,14 @@ import 'package:spellix/screens/game_board/model/puzzle_model.dart';
 import 'package:spellix/utils/level.dart';
 
 class Puzzle {
-  final List<String> words = levelsWordLists[5];
   // levelsWordLists[Random().nextInt(levelsWordLists.length)];
   late final PuzzleModel puzzle;
 
-  Puzzle() {
-    // int i = 0;
-    print(words);
-    // words.sort();
-    print(words);
+  Puzzle(int level) {
+    final List<String> words = levelsWordLists[level];
+    // print(words);
+    // // words.sort();
+    // print(words);
     // levelsWordLists.forEach((element) => i += element.length);
     // print(i);
     puzzle = PuzzleModel(
