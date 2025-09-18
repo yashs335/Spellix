@@ -1,8 +1,7 @@
-import 'dart:math';
 import 'package:flutter/material.dart';
+import 'package:spellix/screens/word_selector_board/word_selector_board.dart';
 import 'package:spellix/screens/game_board/bloc/game_board_bloc.dart';
 import 'package:spellix/screens/game_board/model/puzzle_model.dart';
-import 'package:spellix/utils/utils_screens.dart';
 
 class GameBoard extends StatefulWidget {
   const GameBoard({super.key});
@@ -12,7 +11,7 @@ class GameBoard extends StatefulWidget {
 }
 
 class _GameBoardState extends State<GameBoard> {
-  final TextEditingController controller = TextEditingController();
+  final TextEditingController controller = TextEditingController(text: "yash");
   final _bloc = GameBoardBloc();
 
   @override
@@ -51,121 +50,120 @@ class _GameBoardState extends State<GameBoard> {
   @override
   Widget build(BuildContext context) {
     PuzzleModel puzzle = _bloc.puzzle;
+    final double screenWidth = MediaQuery.of(context).size.width;
+    final double screenHeight = MediaQuery.of(context).size.height;
+    final double boxSize =
+        (screenHeight * 0.09) - (puzzle.words.length.toDouble() * 10);
 
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Spelix'),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.share),
-            onPressed: () => Navigator.push(
-              context,
-              MaterialPageRoute(builder: (context) => WordLayout()),
-            ),
-          ),
-        ],
-      ),
-      body: Center(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 50.0),
-              child: TextField(controller: controller),
-            ),
-            Column(
-              mainAxisSize: MainAxisSize.min,
-              children: List.generate(
-                puzzle.solution.length,
-                (i) => Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: List.generate(
-                    puzzle.solution[i].length,
-                    (j) => puzzle.solution[i][j].isEmpty
-                        ? SizedBox(
-                            height: 50 - puzzle.words.length.toDouble(),
-                            width: 50 - puzzle.words.length.toDouble(),
-                          )
-                        : Container(
-                            height: 50 - puzzle.words.length.toDouble(),
-                            width: 50 - puzzle.words.length.toDouble(),
-                            decoration: BoxDecoration(
-                              color: Colors.transparent,
-                              border: Border.all(color: Colors.black),
-                            ),
-                            child: Center(
-                              child: StreamBuilder(
-                                stream: _bloc.gameData,
-                                builder: (context, snapshot) {
-                                  List<List<int>> gameData =
-                                      snapshot.data ?? [];
-                                  bool isVisible = false;
-                                  for (var pos in gameData) {
-                                    if (pos[0] == i && pos[1] == j) {
-                                      isVisible = true;
-                                      break;
-                                    }
-                                  }
-                                  return Text(
-                                    isVisible ? puzzle.solution[i][j] : "",
-                                    style: TextStyle(
-                                      fontSize: 30,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  );
-                                },
-                              ),
-                            ),
-                          ),
-                  ),
-                ),
-              ),
-            ),
-            _circleAvatarWithWidgets(150, puzzle.characters),
-          ],
+    return Container(
+      decoration: BoxDecoration(
+        image: DecorationImage(
+          image: AssetImage('assets/background.jpeg'),
+          fit: BoxFit.cover,
         ),
       ),
-    );
-  }
-
-  Widget _circleAvatarWithWidgets(double radius, List<String> words) {
-    return Container(
-      color: Colors.amber,
-      width: radius * 2 + 100,
-      height: radius * 2 + 100,
-      child: Stack(
-        alignment: Alignment.center,
-        children: [
-          CircleAvatar(
-            radius: radius + 50,
-            backgroundColor: Colors.blueGrey,
-            child: Text("A"),
-          ),
-          ...List.generate(words.length, (index) {
-            double angle = (2 * pi / words.length) * index;
-            double x = radius * cos(angle);
-            double y = radius * sin(angle);
-            return Positioned(
-              left: radius + x + 20,
-              top: radius + y + 20,
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        appBar: PreferredSize(
+          preferredSize: Size.fromHeight(60),
+          child: Container(
+            decoration: BoxDecoration(
+              color: Colors.white.withValues(alpha: 0.5),
+              borderRadius: BorderRadius.only(
+                bottomLeft: Radius.circular(20),
+                bottomRight: Radius.circular(20),
+              ),
+            ),
+            child: Center(
               child: InkWell(
-                onTap: () {
-                  controller.text = controller.text + words[index];
-                  _bloc.checkWordMatch(controller.text);
-                },
-                onDoubleTap: () => controller.clear(),
-                child: CircleAvatar(
-                  radius: 30,
-                  backgroundColor: Colors.red,
-                  child: Text(
-                    words[index],
-                    style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => CustomPaint()),
+                ),
+                child: Text(
+                  "Spelix",
+                  style: TextStyle(
+                    color: Color(0xff0F1A29).withValues(alpha: 0.8),
+                    fontSize: 40,
+                    fontWeight: FontWeight.bold,
                   ),
                 ),
               ),
-            );
-          }),
-        ],
+            ),
+          ),
+        ),
+        body: Center(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              SizedBox(height: 20),
+              Column(
+                mainAxisSize: MainAxisSize.min,
+                children: List.generate(
+                  puzzle.solution.length,
+                  (i) => Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: List.generate(
+                      puzzle.solution[i].length,
+                      (j) => puzzle.solution[i][j].isEmpty
+                          ? SizedBox(height: boxSize, width: boxSize)
+                          : Container(
+                              height: boxSize,
+                              width: boxSize,
+                              margin: EdgeInsets.all(1.5),
+                              decoration: BoxDecoration(
+                                color: Colors.white.withValues(alpha: 0.9),
+                                border: Border.all(
+                                  color: Colors.blueGrey.withValues(alpha: 0.5),
+                                  width: 3,
+                                ),
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                              child: Center(
+                                child: StreamBuilder(
+                                  stream: _bloc.gameData,
+                                  builder: (context, snapshot) {
+                                    List<List<int>> gameData =
+                                        snapshot.data ?? [];
+                                    bool isVisible = false;
+                                    for (var pos in gameData) {
+                                      if (pos[0] == i && pos[1] == j) {
+                                        isVisible = true;
+                                        break;
+                                      }
+                                    }
+                                    return Text(
+                                      isVisible ? puzzle.solution[i][j] : "",
+                                      style: TextStyle(
+                                        fontSize:
+                                            30 - puzzle.words.length.toDouble(),
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    );
+                                  },
+                                ),
+                              ),
+                            ),
+                    ),
+                  ),
+                ),
+              ),
+              Spacer(),
+
+              SizedBox(height: 20),
+              WordSelectorBoard(
+                radius:
+                    (screenWidth * 0.3) - (puzzle.words.length.toDouble() * 10),
+                initialChars: puzzle.characters,
+                callback: (word) {
+                  print(word);
+                  _bloc.addWord(word);
+                },
+              ),
+              SizedBox(height: 20),
+            ],
+          ),
+        ),
       ),
     );
   }

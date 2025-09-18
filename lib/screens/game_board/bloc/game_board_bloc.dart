@@ -12,11 +12,20 @@ class GameBoardBloc {
   final completeWord = BehaviorSubject<List<String>>.seeded([]);
   BehaviorSubject<List<String>> get completeWordStream => completeWord;
 
-  void checkWordMatch(String word) {
-    if (puzzle.words.contains(word)) {
-      completeWord.add([...completeWord.value, word]);
-      putCharacters(word);
+  final BehaviorSubject<String> _word = BehaviorSubject.seeded("");
+  BehaviorSubject<String> get word => _word;
+
+  void addWord(String word) {
+    _word.add(_word.value + word);
+    checkWordMatch();
+  }
+
+  void checkWordMatch() {
+    if (puzzle.words.contains(_word.value)) {
+      completeWord.add([...completeWord.value, _word.value]);
+      putCharacters(_word.value);
     }
+    _word.add("");
   }
 
   void putCharacters(String word) {
